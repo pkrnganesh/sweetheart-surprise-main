@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Valentine Claymorphism Palette */
+    --background: 350 100% 91%; /* Cotton Candy Pink #ffcad4 */
+    --foreground: 350 60% 35%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 350 60% 35%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 350 60% 35%;
+
+    --primary: 350 85% 78%; /* Deep Rose #f497ad */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 350 100% 95%;
+    --secondary-foreground: 350 60% 35%;
+
+    --muted: 350 30% 90%;
+    --muted-foreground: 350 30% 50%;
+
+    --accent: 350 100% 95%;
+    --accent-foreground: 350 60% 35%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 350 40% 85%;
+    --input: 350 40% 85%;
+    --ring: 350 85% 78%;
+
+    --radius: 0.5rem;
+
+    /* Claymorphism shadows */
+    --clay-shadow: 12px 12px 24px hsl(350 20% 80%), -12px -12px 24px hsl(0 0% 100%);
+    --clay-shadow-sm: 6px 6px 12px hsl(350 20% 80%), -6px -6px 12px hsl(0 0% 100%);
+    --clay-inset: inset 4px 4px 8px hsl(350 20% 80%), inset -4px -4px 8px hsl(0 0% 100%);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 350 30% 10%;
+    --foreground: 350 100% 91%;
+
+    --card: 350 30% 15%;
+    --card-foreground: 350 100% 91%;
+
+    --popover: 350 30% 15%;
+    --popover-foreground: 350 100% 91%;
+
+    --primary: 350 85% 78%;
+    --primary-foreground: 350 30% 10%;
+
+    --secondary: 350 30% 20%;
+    --secondary-foreground: 350 100% 91%;
+
+    --muted: 350 30% 20%;
+    --muted-foreground: 350 30% 60%;
+
+    --accent: 350 30% 20%;
+    --accent-foreground: 350 100% 91%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 350 30% 25%;
+    --input: 350 30% 25%;
+    --ring: 350 85% 78%;
+
+    --clay-shadow: 12px 12px 24px hsl(350 30% 5%), -12px -12px 24px hsl(350 30% 20%);
+    --clay-shadow-sm: 6px 6px 12px hsl(350 30% 5%), -6px -6px 12px hsl(350 30% 20%);
+    --clay-inset: inset 4px 4px 8px hsl(350 30% 5%), inset -4px -4px 8px hsl(350 30% 20%);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+/* Claymorphism utility classes */
+@layer components {
+  .clay-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(15px);
+    box-shadow: var(--clay-shadow);
+    border: 6px solid hsl(0 0% 100%);
+  }
+
+  .clay-button {
+    box-shadow: var(--clay-shadow-sm);
+    transition: all 0.2s ease;
+  }
+
+  .clay-button:hover {
+    box-shadow: var(--clay-inset);
+    transform: translateY(2px);
+  }
+
+  .clay-input {
+    box-shadow: var(--clay-inset);
+    background: hsl(0 0% 100% / 0.8);
+  }
+}
